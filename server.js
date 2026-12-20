@@ -48,8 +48,13 @@ function createApp() {
   return app;
 }
 
+
 if (require.main === module) {
-  createApp().listen(config.port, () => console.log(`BriefReady running on http://localhost:${config.port}`));
+  const PORT = Number(process.env.PORT || config.port || 8080);
+
+  createApp().listen(PORT, '0.0.0.0', () => {
+    console.log(`BriefReady running on port ${PORT}`);
+  });
 }
 
 module.exports = { createApp };
