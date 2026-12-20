@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f8f7">
+<title>BriefReady — Turn messages into clear briefs</title>
+<style>
+:root{--ink:#173b38;--muted:#647875;--teal:#167568;--teal-dark:#105d54;--line:#dce7e4;--bg:#f5f8f7;--white:#fff;--green:#e6f5ef;--green-ink:#176b4d;--amber:#fff4dd;--amber-ink:#94600a;--blue:#eaf1ff;--blue-ink:#365c9a;--red:#fff0ed;--shadow:0 12px 34px rgba(22,59,54,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 24px 56px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:var(--teal);color:white;display:grid;place-items:center;font-weight:800}.tag{font-size:12px;color:var(--teal);background:#e5f2ef;border:1px solid #cce4de;padding:6px 10px;border-radius:99px;font-weight:700}.hero{margin-bottom:25px}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;color:var(--teal);margin-bottom:8px}.hero h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.4px;line-height:1.12;margin:0 0 10px}.hero p{color:var(--muted);margin:0;max-width:700px}.layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.4fr);gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.input-panel{padding:22px;position:sticky;top:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h2{font-size:16px;margin:0;letter-spacing:-.2px}.sub{color:var(--muted);font-size:12px;margin-top:4px}.textarea{width:100%;min-height:270px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:15px;color:var(--ink);outline:none;background:#fcfefd;line-height:1.6}.textarea:focus,.edit:focus{border-color:#64a99e;box-shadow:0 0 0 3px #dff1ed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:white;color:var(--ink);font-weight:700;font-size:13px}.btn:hover{background:#f2f8f6}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn.primary:hover{background:var(--teal-dark)}.btn.small{padding:7px 10px;font-size:12px}.privacy{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:12px;margin-top:17px}.privacy svg{flex:none;margin-top:2px}.right{min-width:0}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 15px;background:#fff;border-radius:18px 18px 0 0}.tab{padding:15px 13px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-weight:700;font-size:13px}.tab.active{color:var(--teal);border-bottom-color:var(--teal)}.content{padding:20px}.empty{min-height:390px;display:grid;place-items:center;text-align:center;padding:35px;color:var(--muted)}.empty-icon{width:58px;height:58px;border-radius:18px;background:#eaf4f1;display:grid;place-items:center;margin:0 auto 15px;color:var(--teal);font-size:25px}.empty h3{color:var(--ink);margin:0 0 6px;font-size:17px}.empty p{max-width:320px;margin:0;font-size:13px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}.stat{border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:23px;line-height:1.1}.stat span{font-size:11px;color:var(--muted);font-weight:700}.stat.confirmed{background:var(--green);border-color:#d1eadf}.stat.unclear{background:var(--amber);border-color:#f2e4c2}.stat.missing{background:var(--blue);border-color:#dce6fb}.group{margin-top:19px}.group-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin-bottom:9px}.dot{width:8px;height:8px;border-radius:50%;background:currentColor}.group.confirmed{color:var(--green-ink)}.group.unclear{color:var(--amber-ink)}.group.missing{color:var(--blue-ink)}.item{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:8px 0;color:var(--ink);background:white}.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item strong{font-size:13px}.item p{margin:5px 0 0;font-size:12px;color:var(--muted)}.evidence{border-left:2px solid #b7d7d0;padding-left:9px;margin-top:8px!important;color:#536b67!important;font-style:italic}.pill{font-size:10px;padding:4px 7px;border-radius:99px;white-space:nowrap;font-weight:800}.pill.confirmed{background:var(--green);color:var(--green-ink)}.pill.unclear{background:var(--amber);color:var(--amber-ink)}.pill.missing{background:var(--blue);color:var(--blue-ink)}.muted-note{color:var(--muted);font-size:12px;margin:0 0 8px}.notincluded{border:1px dashed #cbd9d5;background:#fafcfb;border-radius:12px;padding:12px;margin-top:15px}.notincluded b{font-size:12px}.notincluded p{font-size:12px;color:var(--muted);margin:5px 0 0}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.section-head h3{font-size:15px;margin:0}.edit{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;color:var(--ink);background:#fcfefd}.brief-block{margin-bottom:17px}.brief-block label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800;display:block;margin-bottom:6px}.brief-block textarea{min-height:70px;resize:vertical}.checklist{list-style:none;padding:0;margin:0}.checklist li{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #edf2f0;padding:10px 0;font-size:13px}.checklist input{accent-color:var(--teal);margin-top:4px}.checklist li.done span{text-decoration:line-through;color:#8a9a96}.question{display:flex;gap:10px;padding:13px;border:1px solid var(--line);border-radius:11px;margin-bottom:9px}.qnum{width:25px;height:25px;border-radius:8px;background:#eaf4f1;color:var(--teal);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}.question p{margin:2px 0 0;font-size:13px}.question small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.footer-note{color:var(--muted);font-size:11px;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173b38;color:white;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.hidden{display:none!important}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.input-panel{position:static}.textarea{min-height:190px}.shell{padding:20px 14px 40px}.topbar{margin-bottom:25px}.content{padding:15px}.tabs{overflow-x:auto}.tab{white-space:nowrap}}
+@media(max-width:430px){.summary{gap:6px}.stat{padding:9px}.stat b{font-size:19px}.stat span{font-size:10px}.tag{display:none}}
+
+/* BRIEFREADY / EDITORIAL BLUEPRINT SYSTEM */
+:root{--ink:#202321;--muted:#777b75;--teal:#c94d32;--teal-dark:#a83d27;--line:#d7d5cc;--bg:#f4f3ed;--white:#fbfaf5;--green:#e8eee8;--green-ink:#355a49;--amber:#f6edda;--amber-ink:#8a632a;--blue:#e8edf0;--blue-ink:#45616c;--shadow:none}
+html{scroll-behavior:smooth;scroll-padding-top:25px}
+body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;letter-spacing:-.01em}
+.shell{max-width:1600px;padding:0 0 70px}
+.topbar{height:58px;margin:0;border-top:1px solid #aaa99f;border-bottom:1px solid #aaa99f;padding:0 22px;position:sticky;top:0;z-index:20;background:rgba(244,243,237,.96);backdrop-filter:blur(12px)}
+.brand{font-size:17px;letter-spacing:.8px;gap:9px}.logo{width:31px;height:31px;border-radius:0;background:transparent;color:var(--ink);border:1px solid var(--ink);font-family:Georgia,serif;font-size:20px}
+.topnav{display:flex;height:100%;align-items:stretch}.topnav a{min-width:105px;padding:0 18px;border-left:1px solid #c9c7be;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#555950;text-decoration:none;font-size:9px;font-weight:700;letter-spacing:.55px}.topnav a span{font-size:12px;color:#9a9a8f}.topnav a.contact-link{color:var(--teal)}.topnav a:hover{background:#ebeae2}
+.hero{margin:0}.hero-meta{height:29px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:8px;letter-spacing:1px;color:#777a71}
+.hero-art{height:clamp(300px,42vw,510px);position:relative;overflow:hidden;border-bottom:1px solid var(--line);background-color:#f1f0e9;background-image:linear-gradient(rgba(75,83,75,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(75,83,75,.07) 1px,transparent 1px);background-size:24px 24px;cursor:crosshair;touch-action:pan-y}
+.hero-art:before,.hero-art:after{content:"";position:absolute;pointer-events:none;z-index:2}.hero-art:before{inset:12px;border:1px solid rgba(110,112,101,.24)}.hero-art:after{left:50%;top:0;bottom:0;border-left:1px dashed rgba(100,105,96,.2)}
+#blueprintCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.art-corner{position:absolute;z-index:3;font-size:8px;letter-spacing:1px;color:#73776f}.art-corner i{font-style:normal;color:var(--teal)}.tl{top:22px;left:28px}.tr{top:22px;right:28px}.bl{bottom:21px;left:28px}.br{bottom:21px;right:28px}
+.drag-hint{position:absolute;z-index:4;bottom:48px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:1.2px;color:#696d65;display:flex;align-items:center;gap:9px;white-space:nowrap}.drag-icon{display:grid;place-items:center;width:23px;height:23px;border:1px solid #9b9d91;border-radius:50%;font-size:14px}
+.reveal-label{position:absolute;z-index:3;font-size:8px;letter-spacing:1px;color:var(--teal);background:rgba(244,243,237,.85);padding:5px 7px;border:1px solid rgba(201,77,50,.4);pointer-events:none}.label-a{top:28%;left:22%}.label-b{top:57%;right:20%}.label-c{top:23%;right:27%}
+.hero-bottom{display:grid;grid-template-columns:1.15fr .85fr;border-bottom:1px solid var(--line);min-height:188px}
+.hero-bottom h1{font-size:clamp(36px,5.3vw,76px);line-height:.86;letter-spacing:-3px;margin:0;padding:18px 22px 20px;font-weight:900}
+.hero-bottom h1 span{color:var(--teal)}
+.hero-description{border-left:1px solid var(--line);padding:20px 25px;display:flex;flex-direction:column;justify-content:space-between;max-width:600px}
+.hero-description p{font-size:13px;line-height:1.55;max-width:430px;margin:0;color:#555950}
+.discover-link{font-size:9px;letter-spacing:1px;color:var(--teal);text-decoration:none;font-weight:800;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;max-width:270px}.discover-link b{font-size:15px}
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);height:36px;display:flex;align-items:center;white-space:nowrap}.ticker-track{display:flex;align-items:center;gap:27px;min-width:max-content;animation:marquee 34s linear infinite;font-size:8px;letter-spacing:1.3px;color:#696d65}.ticker-track b{color:var(--teal);font-size:12px}@keyframes marquee{to{transform:translateX(-50%)}}
+.section-intro{padding:65px 22px 38px;display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-items:end}.section-intro .eyebrow{grid-column:1/-1;color:var(--teal);font-size:9px;letter-spacing:1.5px}.section-intro h2{font-size:clamp(30px,4vw,52px);line-height:.98;letter-spacing:-2px;margin:12px 0 0}.section-intro h2 span{color:#999b91}.section-intro p{max-width:420px;color:#666b63;font-size:13px;line-height:1.65;margin:0 0 3px}
+.layout{padding:0 22px;grid-template-columns:minmax(280px,.82fr) minmax(0,1.4fr);gap:0;align-items:stretch;border-top:1px solid #aaa99f}
+.panel{border:0;border-radius:0;box-shadow:none;background:transparent}.input-panel{padding:24px 24px 24px 0;position:static;border-right:1px solid var(--line)}.right{border-left:0}
+.panel-head{align-items:flex-start}.panel h2{font-size:18px;letter-spacing:-.5px}.sub{font-size:11px}.textarea{min-height:255px;border:1px solid #bdbdb3;border-radius:0;background:rgba(255,255,255,.32);font-family:Georgia,serif;font-size:16px;padding:17px;line-height:1.55}.textarea:focus,.edit:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(201,77,50,.1)}
+.btn{border-radius:0;border:1px solid #bcbdb4;background:transparent;padding:11px 15px;font-size:10px;letter-spacing:.45px;text-transform:uppercase}.btn:hover{background:#e9e8df}.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn.primary:hover{background:var(--teal-dark)}.btn.small{padding:8px 10px;font-size:9px}
+.privacy{font-size:10px;line-height:1.5}.tabs{border-radius:0;background:transparent;padding:0 20px;border-bottom:1px solid var(--line);gap:0}.tab{border-radius:0;padding:17px 15px 13px;font-size:9px;letter-spacing:.5px;text-transform:uppercase}.tab.active{color:var(--teal);border-bottom:2px solid var(--teal)}
+.content{padding:22px 0 22px 22px}.empty{min-height:390px}.empty-icon{border-radius:0;background:transparent;border:1px solid #b8b9af;color:var(--teal)}.empty h3{font-family:Georgia,serif;font-weight:400;font-size:21px}.empty p{font-size:12px}
+.summary{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat{border:0;border-right:1px solid var(--line);border-radius:0;padding:13px 15px;background:transparent!important}.stat:last-child{border:0}.stat b{font-size:26px;font-weight:400;font-family:Georgia,serif}.stat span{font-size:8px;letter-spacing:1px}.stat.confirmed b{color:var(--green-ink)}.stat.unclear b{color:var(--amber-ink)}.stat.missing b{color:var(--blue-ink)}
+.group{color:var(--ink)!important}.group-title{font-size:10px;text-transform:uppercase;letter-spacing:1px}.group.confirmed .dot{color:var(--green-ink)}.group.unclear .dot{color:var(--amber-ink)}.group.missing .dot{color:var(--blue-ink)}
+.item{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 3px;margin:0;background:transparent}.item strong{font-family:Georgia,serif;font-size:15px;font-weight:400}.item p{font-size:11px}.evidence{border-left:1px solid var(--teal);font-style:normal}.pill{border-radius:0;text-transform:uppercase;letter-spacing:.7px;font-size:8px}.notincluded{border-radius:0;background:transparent}
+.edit{border-radius:0;background:transparent;border:1px solid #c8c8be}.brief-block label{font-size:9px;letter-spacing:1.2px}.section-head h3{font-family:Georgia,serif;font-size:19px;font-weight:400}.checklist li{font-size:12px}.question{border-radius:0;border:0;border-top:1px solid var(--line);padding:13px 0}.qnum{border-radius:0;background:transparent;border:1px solid #bcbdb4;color:var(--teal)}.question p{font-size:12px}.footer-note{font-size:10px}
+@media(max-width:760px){.topbar{padding:0 13px;height:52px}.topnav a{min-width:auto;padding:0 9px;font-size:7px}.topnav a span{display:none}.topnav a:nth-child(1),.topnav a:nth-child(3){display:none}.hero-meta{padding:0 13px}.hero-art{height:330px}.hero-bottom{grid-template-columns:1fr}.hero-bottom h1{font-size:clamp(43px,11vw,65px);padding:20px 14px}.hero-description{border-left:0;border-top:1px solid var(--line);padding:15px}.section-intro{padding:45px 14px 25px;grid-template-columns:1fr;gap:14px}.section-intro .eyebrow{grid-column:auto}.layout{padding:0 14px;grid-template-columns:1fr}.input-panel{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}.content{padding:18px 0}.tabs{padding:0}.tab{padding:14px 10px;font-size:8px}.art-corner{font-size:7px}.label-a{left:9%}.label-b{right:8%}.label-c{right:10%}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}html{scroll-behavior:auto}}
+
+
+/* BRIEFREADY brush-stroke wordmark */
+.hero-bottom h1{display:flex;flex-direction:column;justify-content:center;gap:22px;letter-spacing:0;padding-top:26px;padding-bottom:26px}
+.hero-wordmark{position:relative;display:inline-block;isolation:isolate;width:max-content;max-width:100%;font-family:Arial,Helvetica,sans-serif;font-size:clamp(48px,7.4vw,104px);font-weight:900;line-height:.98;letter-spacing:-.075em;color:#171817!important;z-index:0;padding:0 .12em .06em .03em;white-space:nowrap}
+.hero-wordmark:before{content:"";position:absolute;z-index:-1;left:-.10em;right:-.11em;top:7%;height:91%;transform:rotate(-4deg);background-repeat:no-repeat;background-position:center;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 190'%3E%3Cpath d='M42 106 C78 25 183 13 295 43 C420 77 545 27 674 34 C759 38 829 59 866 91 C796 68 736 69 665 75 C528 87 438 137 307 139 C191 141 89 151 42 106Z' fill='%23d52d32'/%3E%3Cpath d='M57 117 C151 171 263 160 379 126 C518 86 671 54 831 87 C739 69 647 93 552 117 C399 157 202 196 91 147' fill='none' stroke='%23c9232c' stroke-width='13' stroke-linecap='round'/%3E%3Cpath d='M69 79 C103 36 159 20 217 22 M706 24 C771 22 828 44 864 68 M95 151 C166 178 229 172 286 160 M747 103 C799 91 843 102 878 119' fill='none' stroke='%23e34442' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M37 101 L81 65 M814 56 L884 86 M53 129 L111 157 M781 119 L857 139' stroke='%23bd2029' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.hero-tagline{display:block!important;color:#252724!important;font-size:clamp(17px,2.2vw,28px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin-top:0}
+@media(max-width:760px){.hero-bottom h1{gap:17px}.hero-wordmark{font-size:clamp(48px,12vw,76px)}.hero-tagline{font-size:clamp(16px,4vw,22px)}}
+
+.auth-form{display:grid;gap:9px;max-width:380px}.item .actions{margin-top:10px}.item-top strong{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="logo">B</div><span>BRIEFREADY</span></div>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#how-it-works">HOW IT WORKS <span>↘</span></a>
+      <a href="#workspace">WORKSPACE <span>↘</span></a>
+      <a href="#about">ABOUT <span>↘</span></a>
+      <a class="contact-link" href="#workspace">START A BRIEF <span>↗</span></a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="hero-meta"><span>INDEPENDENT BRIEF ANALYSIS TOOL</span><span>EDITION 01 / 2026</span></div>
+    <div class="hero-art" id="blueprint" aria-label="Interactive blueprint illustration. Drag across the drawing to reveal project details.">
+      <div class="art-corner tl">FIG. 01 <i>—</i> REQUEST STRUCTURE</div>
+      <div class="art-corner tr">BR / 001</div>
+      <canvas id="blueprintCanvas"></canvas>
+      <div class="drag-hint"><span class="drag-icon">↔</span> DRAG TO REVEAL THE DETAILS</div>
+      <div class="art-corner bl">INPUT → ANALYSIS → CLARITY</div>
+      <div class="art-corner br">100% LOCAL PROCESSING</div>
+      <div class="reveal-label label-a">01 / CONFIRMED</div>
+      <div class="reveal-label label-b">02 / UNCLEAR</div>
+      <div class="reveal-label label-c">03 / MISSING</div>
+    </div>
+    <div class="hero-bottom">
+      <h1><span class="hero-wordmark">BriefReady</span><span class="hero-tagline">TURN THE UNCLEAR INTO<br>UNDERSTOOD.</span></h1>
+      <div class="hero-description">
+        <p>One client message can hide a dozen unanswered questions. BriefReady finds what is clear, flags what is vague, and shows what is missing — before the work begins.</p>
+        <a href="#workspace" class="discover-link">BUILD A CLEARER BRIEF <b>↗</b></a>
+      </div>
+    </div>
+  </section>
+  <div class="ticker" aria-label="BriefReady benefits"><div class="ticker-track"><span>LESS GUESSWORK</span><b>✳</b><span>VISIBLE EVIDENCE</span><b>✳</b><span>BETTER QUESTIONS</span><b>✳</b><span>PRIVATE BY DESIGN</span><b>✳</b><span>LESS GUESSWORK</span><b>✳</b><span>VISIBLE EVIDENCE</span><b>✳</b><span>BETTER QUESTIONS</span><b>✳</b><span>PRIVATE BY DESIGN</span><b>✳</b></div></div>
+  <section class="section-intro" id="how-it-works">
+    <div class="eyebrow">01 / THE PROCESS</div>
+    <h2>Clarity is not a guess.<br><span>It is a process.</span></h2>
+    <p>Drop in the original message. Our transparent rule engine separates the signal from the assumptions, then turns open points into a brief you can actually use.</p>
+  </section>
+  <main class="layout" id="workspace">
+    <section class="panel input-panel">
+      <div class="panel-head"><div><h2>Client message</h2><div class="sub">Paste text from email, Slack or WhatsApp</div></div><button class="btn small" id="sampleBtn">Load sample</button></div>
+      <textarea id="message" class="textarea" placeholder="Example: We need a modern website with a contact page. Maybe add a blog if possible. We don't need an online store."></textarea>
+      <div class="actions"><button class="btn primary" id="analyzeBtn">Analyze message →</button><button class="btn" id="clearBtn">Clear</button></div>
+      <div class="privacy"><span aria-hidden="true">🔒</span><span>Analysis runs locally in this browser and is never sent to an AI service. Your message only reaches the server if you choose to save a brief.</span></div>
+    </section>
+    <section class="panel right">
+      <nav class="tabs" aria-label="Results tabs">
+        <button class="tab active" data-tab="review">Review</button>
+        <button class="tab" data-tab="brief">Brief & checklist</button>
+        <button class="tab" data-tab="questions">Questions</button>
+        <button class="tab" data-tab="saved">Saved</button>
+      </nav>
+      <div id="empty" class="empty"><div><div class="empty-icon">✦</div><h3>Your brief starts here</h3><p>Paste a client message and select “Analyze message” to see what is clear, what needs clarification and what is missing.</p></div></div>
+      <div id="results" class="content hidden">
+        <section id="reviewView">
+          <div class="summary">
+            <div class="stat confirmed"><b id="confirmedCount">0</b><span>CONFIRMED</span></div>
+            <div class="stat unclear"><b id="unclearCount">0</b><span>UNCLEAR</span></div>
+            <div class="stat missing"><b id="missingCount">0</b><span>MISSING</span></div>
+          </div>
+          <p class="muted-note">Each detected item includes the sentence that supports the classification. Review rule-based results before sharing.</p>
+          <div id="confirmedGroup" class="group confirmed"></div>
+          <div id="unclearGroup" class="group unclear"></div>
+          <div id="missingGroup" class="group missing"></div>
+          <div id="excludedBox" class="notincluded hidden"><b>Not included / explicitly excluded</b><p id="excludedText"></p></div>
+        </section>
+        <section id="briefView" class="hidden">
+          <div class="section-head"><h3>Draft project brief</h3><div class="actions" style="margin:0"><button class="btn small" id="saveBrief">Save brief</button><button class="btn small" id="copyBrief">Copy brief</button></div></div>
+          <div class="brief-block"><label>Title</label><input id="briefTitle" class="edit" maxlength="200" placeholder="Defaults to the start of the message"></div>
+          <div class="brief-block"><label>Project overview</label><textarea id="overview" class="edit"></textarea></div>
+          <div class="brief-block"><label>Confirmed requirements</label><textarea id="requirements" class="edit"></textarea></div>
+          <div class="brief-block"><label>Open points</label><textarea id="openPoints" class="edit"></textarea></div>
+          <div class="brief-block"><label>Excluded items</label><textarea id="exclusions" class="edit"></textarea></div>
+          <div class="brief-block"><div class="section-head"><h3>Project checklist</h3><button class="btn small" id="copyChecklist">Copy checklist</button></div><ul id="checklist" class="checklist"></ul><div class="actions"><input id="newTask" class="edit" style="flex:1;min-width:140px" placeholder="Add a checklist item"><button class="btn small" id="addTask">Add</button></div></div>
+        </section>
+        <section id="questionsView" class="hidden">
+          <div class="section-head"><h3>Questions for the client</h3><button class="btn small" id="copyQuestions">Copy questions</button></div>
+          <p class="muted-note">Prioritized questions based on unclear and missing details. Edit them before sending.</p>
+          <div id="questionList"></div>
+        </section>
+        <section id="savedView" class="hidden"><div id="savedBox"></div></section>
+        <div class="footer-note" id="about">BriefReady uses transparent pattern-based checks, not AI. Unusual wording may be missed. Always verify the output before sending it to a client.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const sample = "We need a modern website for our coaching business. It should have a home page, about page and contact page. Maybe add a blog if possible. We need it ASAP, ideally before the end of next month. Our budget is around ₹40,000. We will provide the logo and written content. We don't need an online store.";
+  const vague = ["modern","modern-looking","professional","beautiful","attractive","simple","user-friendly","easy to use","fast","quick","quickly","asap","soon","cheap","affordable","high quality","best","intuitive","responsive","secure","scalable","nice","clean","engaging","minimal","premium","advanced"];
+  const conditional = ["maybe","perhaps","possibly","if possible","might","could","would like","would be nice","optional","consider","ideally","preferably","not sure","thinking about"];
+  const exclusion = ["no ","not ","don't need","do not need","doesn't need","does not need","won't need","will not need","exclude","without ","not required","isn't required","is not required"];
+  const catalog = [
+    {name:"Home page", re:/\b(home ?page|homepage|landing page)\b/i, q:"Do you have any examples or content for the home page?"},
+    {name:"About page", re:/\b(about ?page|about us)\b/i, q:"What information should the About page include?"},
+    {name:"Contact page", re:/\b(contact ?page|contact form|contact us)\b/i, q:"What contact details or form fields should be included?"},
+    {name:"Blog", re:/\b(blog|articles|news section)\b/i, q:"Should the blog be included in the first release, or treated as a later addition?"},
+    {name:"Online store", re:/\b(online store|e-?commerce|shopping cart|checkout)\b/i, q:"Do you need product listings, payments or checkout?"},
+    {name:"Login / accounts", re:/\b(login|log in|sign ?up|user accounts|authentication)\b/i, q:"Who needs accounts, and what should they be able to access?"},
+    {name:"Dashboard", re:/\b(dashboard|admin panel|control panel)\b/i, q:"What information and actions should the dashboard contain?"},
+    {name:"Payment integration", re:/\b(payment|payments|payment gateway|stripe|razorpay)\b/i, q:"Which payment methods or payment provider should be supported?"},
+    {name:"Booking / scheduling", re:/\b(booking|appointment|scheduling|reservation)\b/i, q:"What should users be able to book, and how should availability work?"},
+    {name:"Search", re:/\b(search|filtering|filters)\b/i, q:"What should users be able to search or filter?"},
+    {name:"Mobile support", re:/\b(mobile|responsive|phone|tablet)\b/i, q:"Which devices and screen sizes should be prioritized?"},
+    {name:"SEO", re:/\b(seo|search engine optimization|metadata)\b/i, q:"Are there target keywords, locations or SEO requirements?"},
+    {name:"Hosting / deployment", re:/\b(hosting|deploy|deployment|domain|go live|launch)\b/i, q:"Do you already have a domain and hosting, or should those be arranged?"},
+    {name:"Logo / branding", re:/\b(logo|branding|brand identity|brand guidelines)\b/i, q:"Will you provide the logo and brand guidelines?"},
+    {name:"Content", re:/\b(content|copy|text|images|photos|videos)\b/i, q:"Who will provide the written content and images?"},
+    {name:"Website", re:/\b(website|web site|web application|web app|site)\b/i, q:"What is the main purpose of the website and who is its target audience?"}
+  ];
+  let state = null;
+  let tasks = [];
+  let activeTab = "review";
+  function splitSentences(text){ return (text.match(/[^.!?\n]+[.!?]?/g)||[]).map(s=>s.trim()).filter(Boolean); }
+  function hasAny(text, words){ const t=text.toLowerCase(); return words.some(w=>t.includes(w)); }
+  function classifyFeature(feature, sentences){
+    const hits = sentences.filter(s=>feature.re.test(s));
+    if(!hits.length) return null;
+    const excluded = hits.filter(s=>hasAny(s,exclusion));
+    const maybe = hits.filter(s=>hasAny(s,conditional));
+    const clean = hits.filter(s=>!excluded.includes(s)&&!maybe.includes(s));
+    if(clean.length) return {status:"confirmed",evidence:clean[0],name:feature.name,question:feature.q};
+    if(maybe.length) return {status:"unclear",evidence:maybe[0],name:feature.name,question:feature.q};
+    return {status:"excluded",evidence:excluded[0],name:feature.name,question:feature.q};
+  }
+  function analyze(text){
+    const sentences=splitSentences(text);
+    const found=catalog.map(f=>classifyFeature(f,sentences)).filter(Boolean);
+    const detectedNames=new Set(found.map(x=>x.name));
+    const vagueHits=[];
+    sentences.forEach(s=>vague.forEach(word=>{
+      const re=new RegExp("\\b"+word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i");
+      if(re.test(s) && !vagueHits.some(x=>x.word===word&&x.evidence===s)) vagueHits.push({status:"unclear",name:`“${word}”`,word,evidence:s,question:`What specifically do you mean by “${word}”? Can you share an example or measurable expectation?`});
+    }));
+    const dateSentences=sentences.filter(s=>/\b(today|tomorrow|this week|next week|next month|january|february|march|april|may|june|july|august|september|october|november|december|by \w+|before \w+|\d{1,2}[/-]\d{1,2}|\d{4})\b/i.test(s));
+    const budgetSentences=sentences.filter(s=>/(₹|rs\.?|inr|\$|usd|budget|cost|price|under \d|around \d)/i.test(s));
+    const vagueDate = dateSentences.filter(s=>hasAny(s,["asap","soon","quickly","next month","next week","this week"]));
+    const confirmedDates=dateSentences.filter(s=>!vagueDate.includes(s));
+    const vagueBudget=budgetSentences.filter(s=>hasAny(s,["around","approximately","about","roughly","flexible","maybe"]));
+    const confirmedBudget=budgetSentences.filter(s=>!vagueBudget.includes(s));
+    const excluded=found.filter(x=>x.status==="excluded");
+    const confirmed=found.filter(x=>x.status==="confirmed");
+    const unclear=[...found.filter(x=>x.status==="unclear"),...vagueHits];
+    confirmedDates.forEach(s=>confirmed.push({status:"confirmed",name:"Deadline / date",evidence:s,question:"Please confirm the final delivery date and any milestone dates."}));
+    vagueDate.forEach(s=>unclear.push({status:"unclear",name:"Vague timeline",evidence:s,question:"What exact date should the project be completed by?"}));
+    confirmedBudget.forEach(s=>confirmed.push({status:"confirmed",name:"Budget",evidence:s,question:"Is this the approved total project budget?"}));
+    vagueBudget.forEach(s=>unclear.push({status:"unclear",name:"Approximate budget",evidence:s,question:"Is this a fixed budget or an estimate, and what flexibility is available?"}));
+    // Missing items are only suggested when the message looks like a website/app request.
+    const isDigital=/\b(website|web site|web app|web application|app|application|software|platform)\b/i.test(text);
+    const missing=[];
+    if(isDigital){
+      const missingRules=[
+        ["Target audience","Who is the target audience for this website or application?"],
+        ["Project purpose","What is the primary goal users should accomplish?"],
+        ["Content and assets","Who will provide the final text, images, logo and other assets?"],
+        ["Delivery deadline","What is the exact target launch or delivery date?"],
+        ["Budget","What is the approved budget or expected budget range?"]
+      ];
+      const contentMentioned=/\b(content|copy|text|images|photos|assets|logo|provide)\b/i.test(text);
+      missingRules.forEach(([name,q])=>{
+        if(name==="Delivery deadline" && dateSentences.length) return;
+        if(name==="Budget" && budgetSentences.length) return;
+        if(name==="Content and assets" && contentMentioned) return;
+        if(name==="Target audience" && /\b(audience|customers|users|coaching business|students|clients)\b/i.test(text)) return;
+        if(name==="Project purpose" && /\b(for|to help|purpose|goal|business)\b/i.test(text)) return;
+        missing.push({status:"missing",name,evidence:"Not mentioned in the message.",question:q});
+      });
+    }
+    return {sentences,confirmed,unclear,missing,excluded};
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function renderGroup(id,title,items,status){
+    const el=$(id); el.innerHTML=`<div class="group-title"><span class="dot"></span>${title} <span style="font-weight:500;opacity:.7">(${items.length})</span></div>`;
+    if(!items.length){el.innerHTML+=`<div class="item"><p>No ${title.toLowerCase()} items detected.</p></div>`;return;}
+    items.forEach(item=>{
+      el.innerHTML+=`<article class="item"><div class="item-top"><strong>${escapeHtml(item.name)}</strong><span class="pill ${status}">${status}</span></div><p class="evidence">${escapeHtml(item.evidence)}</p>${item.question?`<p>Next: ${escapeHtml(item.question)}</p>`:""}</article>`;
+    });
+  }
+  function buildTasks(){
+    const items=[...state.missing,...state.unclear].map(x=>x.question);
+    const confirmed=state.confirmed.map(x=>`Verify: ${x.name} — ${x.evidence}`);
+    tasks=[...new Set([...items,...confirmed])].map(text=>({text,done:false}));
+  }
+  function render(){
+    $("empty").classList.add("hidden");$("results").classList.remove("hidden");
+    $("confirmedCount").textContent=state.confirmed.length;
+    $("unclearCount").textContent=state.unclear.length;
+    $("missingCount").textContent=state.missing.length;
+    renderGroup("confirmedGroup","Confirmed",state.confirmed,"confirmed");
+    renderGroup("unclearGroup","Unclear",state.unclear,"unclear");
+    renderGroup("missingGroup","Missing",state.missing,"missing");
+    $("excludedBox").classList.toggle("hidden",!state.excluded.length);
+    $("excludedText").textContent=state.excluded.map(x=>`${x.name}: ${x.evidence}`).join(" · ");
+    const original=$("message").value.trim();
+    $("overview").value=`Create a project based on the following client request:\n${original}`;
+    $("requirements").value=state.confirmed.length?state.confirmed.map(x=>`• ${x.name}: ${x.evidence}`).join("\n"):"To be confirmed with the client.";
+    $("openPoints").value=[...state.unclear,...state.missing].map(x=>`• ${x.name}: ${x.question}`).join("\n")||"No open points detected. Review the request for completeness.";
+    $("exclusions").value=state.excluded.map(x=>`• ${x.name}: ${x.evidence}`).join("\n")||"No explicit exclusions detected.";
+    renderTasks();renderQuestions();
+    setTab("review");
+  }
+  function renderTasks(){
+    $("checklist").innerHTML="";
+    tasks.forEach((t,i)=>{
+      const li=document.createElement("li");if(t.done)li.classList.add("done");
+      li.innerHTML=`<input type="checkbox" ${t.done?"checked":""} aria-label="Mark task complete"><span>${escapeHtml(t.text)}</span><button class="btn small" style="margin-left:auto" aria-label="Remove task">×</button>`;
+      li.querySelector("input").addEventListener("change",e=>{tasks[i].done=e.target.checked;renderTasks();});
+      li.querySelector("button").addEventListener("click",()=>{tasks.splice(i,1);renderTasks();});
+      $("checklist").appendChild(li);
+    });
+  }
+  function renderQuestions(){
+    const list=[...state.unclear,...state.missing].map(x=>({q:x.question,why:x.name}));
+    $("questionList").innerHTML=list.length?list.map((x,i)=>`<div class="question"><div class="qnum">${i+1}</div><div><p contenteditable="true" class="question-edit">${escapeHtml(x.q)}</p><small>Related to: ${escapeHtml(x.why)}</small></div></div>`).join(""):`<div class="item">No clarification questions were generated. Review the brief before sharing.</div>`;
+  }
+  function setTab(tab){
+    activeTab=tab;
+    document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+    $("reviewView").classList.toggle("hidden",tab!=="review");
+    $("briefView").classList.toggle("hidden",tab!=="brief");
+    $("questionsView").classList.toggle("hidden",tab!=="questions");
+    $("savedView").classList.toggle("hidden",tab!=="saved");
+    if(!state){$("empty").classList.toggle("hidden",tab==="saved");$("results").classList.toggle("hidden",tab!=="saved");}
+    if(tab==="saved")renderSaved();
+  }
+  function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800);}
+  function copy(text){if(!text.trim()){toast("Nothing to copy yet.");return;}navigator.clipboard.writeText(text).then(()=>toast("Copied to clipboard.")).catch(()=>{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Copied to clipboard.");});}
+  $("analyzeBtn").addEventListener("click",()=>{
+    const text=$("message").value.trim();
+    if(!text){toast("Paste a client message first.");$("message").focus();return;}
+    state=analyze(text);buildTasks();currentBriefId=null;$("briefTitle").value="";updateSaveLabel();render();
+  });
+  $("sampleBtn").addEventListener("click",()=>{$("message").value=sample;$("message").focus();});
+  $("clearBtn").addEventListener("click",()=>{$("message").value="";state=null;$("results").classList.add("hidden");$("empty").classList.remove("hidden");currentBriefId=null;$("briefTitle").value="";updateSaveLabel();setTab("review");$("message").focus();});
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+  $("copyBrief").addEventListener("click",()=>copy(["PROJECT BRIEF","", "OVERVIEW",$("overview").value,"","CONFIRMED REQUIREMENTS",$("requirements").value,"","OPEN POINTS",$("openPoints").value,"","EXCLUSIONS",$("exclusions").value].join("\n")));
+  $("copyChecklist").addEventListener("click",()=>copy("PROJECT CHECKLIST\n"+tasks.map(t=>`${t.done?"[x]":"[ ]"} ${t.text}`).join("\n")));
+  $("copyQuestions").addEventListener("click",()=>copy("QUESTIONS FOR THE CLIENT\n"+[...document.querySelectorAll(".question-edit")].map((el,i)=>`${i+1}. ${el.textContent.trim()}`).join("\n")));
+  $("addTask").addEventListener("click",()=>{const value=$("newTask").value.trim();if(!value)return;tasks.push({text:value,done:false});$("newTask").value="";renderTasks();});
+  $("newTask").addEventListener("keydown",e=>{if(e.key==="Enter")$("addTask").click();});
+  // Optional local persistence: save only the current draft on this device.
+  try{const saved=localStorage.getItem("briefready-draft");if(saved){const data=JSON.parse(saved);if(data.message)$("message").value=data.message;}}catch(e){}
+  $("message").addEventListener("input",()=>{try{localStorage.setItem("briefready-draft",JSON.stringify({message:$("message").value}));}catch(e){}});
+
+  // ---- Backend integration: accounts and saved briefs (analysis itself stays local) ----
+  const TOKEN_KEY="briefready-token";
+  let token=null,me=null,currentBriefId=null;
+  try{token=localStorage.getItem(TOKEN_KEY);}catch(e){}
+  async function api(path,{method="GET",body}={}){
+    let res;
+    try{res=await fetch("/api"+path,{method,headers:{...(body?{"Content-Type":"application/json"}:{}),...(token?{Authorization:"Bearer "+token}:{})},body:body?JSON.stringify(body):undefined});}
+    catch(e){throw new Error("Can't reach the server. Start it with “npm start” and open http://localhost:3000.");}
+    if(res.status===204)return null;
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok){
+      if(res.status===401&&token&&!path.startsWith("/auth/"))setSession(null,null);
+      throw new Error(data.details?.[0]?.message||data.error||"Request failed.");
+    }
+    return data;
+  }
+  function setSession(t,user){
+    token=t;me=user;
+    try{t?localStorage.setItem(TOKEN_KEY,t):localStorage.removeItem(TOKEN_KEY);}catch(e){}
+    if(!t)currentBriefId=null;
+    updateSaveLabel();
+    if(activeTab==="saved")renderSaved();
+  }
+  function updateSaveLabel(){const b=$("saveBrief");if(b)b.textContent=currentBriefId?"Update saved":"Save brief";}
+  async function renderSaved(){
+    const box=$("savedBox");
+    if(!token){
+      box.innerHTML=`<div class="section-head"><h3>Your saved briefs</h3></div><p class="muted-note">Sign in to save briefs and open them again later.</p><div class="auth-form"><input id="authName" class="edit" placeholder="Name (new accounts only)" autocomplete="name"><input id="authEmail" class="edit" type="email" placeholder="Email" autocomplete="email"><input id="authPass" class="edit" type="password" placeholder="Password (8+ characters)" autocomplete="current-password"><div class="actions"><button class="btn primary small" id="loginBtn">Sign in</button><button class="btn small" id="registerBtn">Create account</button></div><p class="muted-note" id="authMsg" role="alert"></p></div>`;
+      const submit=async mode=>{
+        const msg=$("authMsg");msg.textContent="";
+        const email=$("authEmail").value.trim(),password=$("authPass").value,name=$("authName").value.trim();
+        try{
+          const data=await api("/auth/"+mode,{method:"POST",body:mode==="login"?{email,password}:{email,password,name}});
+          setSession(data.token,data.user);toast(mode==="login"?"Signed in.":"Account created.");
+        }catch(e){msg.textContent=e.message;}
+      };
+      $("loginBtn").onclick=()=>submit("login");
+      $("registerBtn").onclick=()=>submit("register");
+      $("authPass").onkeydown=e=>{if(e.key==="Enter")submit("login");};
+      return;
+    }
+    if(!me){
+      try{me=(await api("/auth/me")).user;}
+      catch(e){if(token)box.innerHTML=`<p class="muted-note">${escapeHtml(e.message)}</p>`;return;}
+    }
+    box.innerHTML=`<div class="section-head"><h3>Saved briefs</h3><button class="btn small" id="logoutBtn">Sign out</button></div><p class="muted-note">Signed in as ${escapeHtml(me.email)}</p><input id="savedSearch" class="edit" placeholder="Search saved briefs" style="margin-bottom:10px"><div id="savedList"></div>`;
+    $("logoutBtn").onclick=()=>{setSession(null,null);toast("Signed out.");};
+    let timer;$("savedSearch").oninput=e=>{clearTimeout(timer);timer=setTimeout(()=>loadList(e.target.value.trim()),250);};
+    $("savedList").onclick=onListClick;
+    loadList("");
+  }
+  async function loadList(q){
+    const el=$("savedList");if(!el)return;
+    try{
+      const data=await api("/briefs?limit=100"+(q?"&q="+encodeURIComponent(q):""));
+      if(!data.briefs.length){el.innerHTML=`<div class="item"><p>${q?"No briefs match your search.":"No saved briefs yet. Analyze a message, then choose “Save brief”."}</p></div>`;return;}
+      el.innerHTML=data.briefs.map(b=>`<article class="item" data-id="${b.id}"><div class="item-top"><strong>${escapeHtml(b.title)}</strong><span class="pill confirmed">${b.counts.confirmed} confirmed</span></div><p>${escapeHtml(new Date(b.updatedAt).toLocaleString())} · ${b.counts.unclear} unclear · ${b.counts.missing} missing</p><div class="actions"><button class="btn small" data-act="open">Open</button><button class="btn small" data-act="export">Export .md</button><button class="btn small" data-act="delete">Delete</button></div></article>`).join("");
+    }catch(e){el.innerHTML=`<div class="item"><p>${escapeHtml(e.message)}</p></div>`;}
+  }
+  async function onListClick(e){
+    const btn=e.target.closest("button[data-act]");if(!btn)return;
+    const id=Number(btn.closest("[data-id]").dataset.id);
+    try{
+      if(btn.dataset.act==="open")await openBrief(id);
+      else if(btn.dataset.act==="export")await downloadBrief(id);
+      else if(btn.dataset.act==="delete"){
+        if(!confirm("Delete this saved brief? This cannot be undone."))return;
+        await api("/briefs/"+id,{method:"DELETE"});
+        if(currentBriefId===id){currentBriefId=null;updateSaveLabel();}
+        toast("Brief deleted.");loadList($("savedSearch").value.trim());
+      }
+    }catch(err){toast(err.message);}
+  }
+  async function openBrief(id){
+    const {brief:b}=await api("/briefs/"+id);
+    const a=b.analysis||{};
+    $("message").value=b.message;
+    state={confirmed:a.confirmed||[],unclear:a.unclear||[],missing:a.missing||[],excluded:a.excluded||[]};
+    tasks=b.tasks.map(t=>({text:t.text,done:!!t.done}));
+    render();
+    $("overview").value=b.overview;$("requirements").value=b.requirements;$("openPoints").value=b.openPoints;$("exclusions").value=b.exclusions;
+    $("briefTitle").value=b.title;
+    currentBriefId=b.id;updateSaveLabel();setTab("brief");toast("Brief loaded.");
+  }
+  async function downloadBrief(id){
+    const res=await fetch(`/api/briefs/${id}/export?format=md`,{headers:{Authorization:"Bearer "+token}});
+    if(!res.ok)throw new Error("Export failed.");
+    const name=((res.headers.get("Content-Disposition")||"").match(/filename="(.+)"/)||[])[1]||"brief.md";
+    const url=URL.createObjectURL(await res.blob());
+    const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  }
+  $("saveBrief").addEventListener("click",async()=>{
+    if(!state)return;
+    if(!token){setTab("saved");toast("Sign in to save your brief.");return;}
+    const payload={
+      message:$("message").value.trim(),overview:$("overview").value,requirements:$("requirements").value,
+      openPoints:$("openPoints").value,exclusions:$("exclusions").value,
+      tasks:tasks.map(t=>({text:t.text,done:!!t.done})),
+      analysis:{confirmed:state.confirmed,unclear:state.unclear,missing:state.missing,excluded:state.excluded}
+    };
+    const title=$("briefTitle").value.trim();if(title)payload.title=title;
+    try{
+      const data=currentBriefId?await api("/briefs/"+currentBriefId,{method:"PATCH",body:payload}):await api("/briefs",{method:"POST",body:payload});
+      currentBriefId=data.brief.id;$("briefTitle").value=data.brief.title;updateSaveLabel();toast("Brief saved.");
+    }catch(e){
+      if(currentBriefId&&/not found/i.test(e.message)){currentBriefId=null;updateSaveLabel();toast("That brief was deleted. Press Save again to store a new copy.");}
+      else toast(e.message);
+    }
+  });
+
+  // Blueprint hero: technical line drawing with a pointer-driven reveal.
+  const canvas = $("blueprintCanvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let reveal = {x:-500,y:-500,active:false};
+    let scrollFill = 0;
+    function drawBlueprint(){
+      const box = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio||1,2);
+      if(!box.width||!box.height)return;
+      canvas.width = Math.round(box.width*dpr); canvas.height = Math.round(box.height*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const w=box.width,h=box.height,cx=w/2,cy=h/2+5;
+      ctx.clearRect(0,0,w,h);
+      const ink="#62675f", faint="rgba(87,96,87,.35)", accent="#c94d32";
+      function line(x1,y1,x2,y2,color=ink,width=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+      function rect(x,y,rw,rh,color=ink,width=1,fill=null){ctx.beginPath();ctx.rect(x,y,rw,rh);ctx.lineWidth=width;ctx.strokeStyle=color;if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.stroke();}
+      function circle(x,y,r,color=ink){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=1;ctx.stroke();}
+      // Main brief sheet, framed like a technical architectural elevation.
+      const scale=Math.min(1,w/850,h/390), bw=440*scale,bh=260*scale,x=cx-bw/2,y=cy-bh/2;
+      ctx.save();ctx.translate(x,y);
+      // Dimension guides
+      line(-55*scale,-22*scale,bw+55*scale,-22*scale,faint,.8,[3,4]);
+      line(-55*scale,bh+20*scale,bw+55*scale,bh+20*scale,faint,.8,[3,4]);
+      line(-30*scale,-12*scale,-30*scale,bh+12*scale,faint,.8,[3,4]);
+      line(bw+30*scale,-12*scale,bw+30*scale,bh+12*scale,faint,.8,[3,4]);
+      // Document outline and structural columns
+      rect(0,0,bw,bh,ink,1.5,"rgba(250,249,243,.24)");
+      rect(14*scale,14*scale,bw-28*scale,30*scale,faint,.8);
+      line(26*scale,25*scale,125*scale,25*scale,ink,1.2);
+      line(bw-82*scale,25*scale,bw-28*scale,25*scale,accent,2);
+      // Left content column
+      rect(18*scale,58*scale,118*scale,145*scale,faint,.9);
+      line(28*scale,72*scale,105*scale,72*scale,ink,1.5);
+      for(let i=0;i<5;i++)line(28*scale,(88+i*13)*scale,(i===2?80:116)*scale,(88+i*13)*scale,faint,.8);
+      rect(28*scale,166*scale,97*scale,25*scale,faint,.8);
+      // Right: requirement blocks and status matrix
+      rect(151*scale,58*scale,271*scale,78*scale,ink,.9);
+      line(165*scale,73*scale,270*scale,73*scale,ink,1.5);
+      line(165*scale,88*scale,395*scale,88*scale,faint,.8);
+      line(165*scale,101*scale,365*scale,101*scale,faint,.8);
+      line(165*scale,114*scale,330*scale,114*scale,faint,.8);
+      const cols=[["CONFIRMED","#688a75"],["UNCLEAR","#b28b4d"],["MISSING","#718996"]];
+      cols.forEach((c,i)=>{const xx=(151+i*92)*scale;rect(xx,151*scale,82*scale,52*scale,faint,.8);ctx.fillStyle=c[1];ctx.fillRect(xx+7*scale,160*scale,6*scale,6*scale);ctx.fillStyle=ink;ctx.font=`${7*scale+1}px Arial`;ctx.fillText(c[0],xx+17*scale,166*scale);line(xx+8*scale,180*scale,xx+68*scale,180*scale,faint,.7);line(xx+8*scale,190*scale,xx+51*scale,190*scale,faint,.7);});
+      // Construction marks and nodes
+      [0,bw].forEach(xx=>{line(xx,-9*scale,xx,bh+9*scale,faint,.7);circle(xx,0,3*scale,accent);});
+      line(bw/2,-35*scale,bw/2,-8*scale,accent,1);
+      circle(bw/2,-35*scale,3*scale,accent);
+      ctx.restore();
+      // Fine measurement ticks
+      for(let i=0;i<24;i++){const xx=18+i*(w-36)/23;line(xx,h-17,xx,h-17-(i%3===0?7:3),faint,.6);}
+      // Pointer reveal: a warm highlight and crosshair follows the user's drag.
+      if(reveal.active){
+        ctx.save();ctx.beginPath();ctx.arc(reveal.x,reveal.y,Math.min(105,w*.17),0,Math.PI*2);ctx.clip();
+        ctx.fillStyle="rgba(201,77,50,.10)";ctx.fillRect(0,0,w,h);
+        ctx.strokeStyle=accent;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(reveal.x,reveal.y,Math.min(105,w*.17),0,Math.PI*2);ctx.stroke();
+        line(reveal.x-120,reveal.y,reveal.x+120,reveal.y,"rgba(201,77,50,.55)",.7);
+        line(reveal.x,reveal.y-120,reveal.x,reveal.y+120,"rgba(201,77,50,.55)",.7);
+        ctx.restore();
+      }
+      // Scroll-driven accent line: the drawing gradually receives a warm trace.
+      ctx.fillStyle=accent;ctx.fillRect(0,h-2,w*scrollFill,2);
+    }
+    const updatePointer=e=>{const r=canvas.getBoundingClientRect();reveal={x:e.clientX-r.left,y:e.clientY-r.top,active:true};drawBlueprint();};
+    canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture?.(e.pointerId);updatePointer(e);});
+    canvas.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch")updatePointer(e);});
+    canvas.addEventListener("pointerup",()=>{reveal.active=false;drawBlueprint();});
+    canvas.addEventListener("pointerleave",()=>{reveal.active=false;drawBlueprint();});
+    const updateScroll=()=>{const r=canvas.getBoundingClientRect();scrollFill=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight+r.height)));drawBlueprint();};
+    window.addEventListener("resize",drawBlueprint);window.addEventListener("scroll",updateScroll,{passive:true});
+    drawBlueprint();updateScroll();
+  }
+
+})();
+</script>
+</body>
+</html>
